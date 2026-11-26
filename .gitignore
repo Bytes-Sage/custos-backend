@@ -1,0 +1,11 @@
+.env
+*.env.local
+out/
+cache/
+broadcast/*/31337/
+node_modules/
+dist/
+.next/
+*.pq.json
+owner.pq.json
+*.db
