@@ -1,3 +1,3 @@
 packages:
   - custos-backend/*
-  - custos-mobile
+  - custos-web
