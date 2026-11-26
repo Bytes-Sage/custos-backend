@@ -1,5 +1,3 @@
 packages:
-  - agent
-  - seller
+  - backend/*
   - web
-  - mcp

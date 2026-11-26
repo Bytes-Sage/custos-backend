@@ -47,11 +47,13 @@ User experience, demo clarity, documentation, innovation, technical quality, rea
 custos/
   contracts/   Foundry — CustosVault, Escrow, ERC-8004 Identity + Reputation registries
   pq/          Go — mandate keygen/sign/verify using github.com/qday-io/qday-pqc-sdk
-  agent/       NestJS + viem — the AI agent service (checks PQ mandate, pays, settles)
-  seller/      tiny demo paid API (pay-per-call in tUSD8)
-  web/         dashboard — fund vault, set rules, see payments/reasons/reputation, freeze
-  mcp/         (nice-to-have) MCP server so any AI can use a Custos wallet
+  backend/
+    agent/     NestJS + viem — the AI agent service (checks PQ mandate, pays, settles)
+    seller/    tiny demo paid API (pay-per-call in tUSD8)
+    mcp/       (nice-to-have) MCP server so any AI can use a Custos wallet
+  web/         dashboard (Next.js) — fund vault, set rules, see payments/reasons/reputation, freeze
 ```
+Note: backend services live under `backend/`; where docs/build-plan.md says `agent/`, `seller/` or `mcp/`, read `backend/agent/` etc.
 
 ### Contract sketch
 - `CustosVault`: owner (human), agent address, token (tUSD8), `maxPerPayment`, `maxPerDay`, `expiry`, `minSellerReputation`, seller allowlist, `frozen`, `mandateHash` (bytes32 of PQ-signed mandate), `pqVerifier` (address, 0 for now).
