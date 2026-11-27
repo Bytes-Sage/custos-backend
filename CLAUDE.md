@@ -110,6 +110,13 @@ Post build updates on X tagging @QDayOfficial. Ask good technical questions in t
 - ERC-8004 version followed: Draft, created 2025-08-13 (eips.ethereum.org, read 2026-11-27).
 - `via_ir = true` (spec event shapes need it). Coverage: `forge coverage --ir-minimum`.
 
+- **Phase 5 (agent + sellers):** workspace packages `shared/` (ABIs generated from forge `out/` via `pnpm abi`, chain, deployments, plain-English errors), `seller/`, `agent/`. NestJS 10 + viem 2.21, tsc build, SQLite via built-in `node:sqlite` (no native deps).
+- Agent key: encrypted v3 keystore (`pnpm --filter @custos/agent keystore`); plain `AGENT_PK` only as a logged dev fallback. Agent pins the owner PQ key via `TRUSTED_PQ_PUBKEY_HASH`.
+- Mandate check: re-read on every payment; ML-DSA re-verified when (hash, nonce, pqKeyHash) changes. `MandateSet` found by scanning back in 999-block windows (Aevum `eth_getLogs` max range 1000). Use `getBlockNumber({cacheTime: 0})`.
+- Brain: Claude (`claude-opus-5-5`, server-side refusal fallbacks) if `ANTHROPIC_API_KEY`, else free **scripted** planner that is deliberately naive (obeys injected payment once) so the demo shows Custos, not the LLM, stopping it. `POST /attack` = red-team button that bypasses the LLM.
+- 402 body uses the x402 `accepts` shape with scheme `custos-escrow`. Bad seller sells `/events` + `/restaurants` so one task produces 2 refunds → score 30 → blocked.
+- E2E: `pnpm test:e2e` runs the whole story on an anvil fork with `--chain-id 31337` (so forge broadcast logs land in the gitignored 31337 folder).
+
 ## Official challenge rules (qday.io/builder-challenge, read 2026-11-27)
 - Track: **Native AI Assistants** (backup: Decentralized Payments).
 - Judging /100: Innovation 20 · Safety/trust/controls 15 · UX 15 · Technical quality & integration 15 · Real-world utility 15 · Demo 10 · Docs 10.

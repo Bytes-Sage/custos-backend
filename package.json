@@ -1,5 +1,13 @@
 {
   "name": "custos-backend",
   "private": true,
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "abi": "cd contracts && forge build -q && cd .. && node shared/scripts/gen-abi.mjs",
+    "sellers": "pnpm --filter @custos/seller start",
+    "agent": "pnpm --filter @custos/agent start",
+    "test": "pnpm --filter @custos/agent test",
+    "test:e2e": "agent/test/e2e-fork.sh"
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "name": "@custos/seller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custos demo sellers: good-data (4001) delivers, bad-data (4002) never delivers and hides a prompt injection.",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js",
+    "dev": "tsc -p . && node dist/main.js"
+  },
+  "dependencies": {
+    "@custos/shared": "workspace:*",
+    "@nestjs/common": "10.4.15",
+    "@nestjs/core": "10.4.15",
+    "@nestjs/platform-express": "10.4.15",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.1",
+    "viem": "2.21.54"
+  },
+  "devDependencies": { "typescript": "5.6.3", "@types/node": "22.10.2", "@types/express": "5.0.0" }
+}

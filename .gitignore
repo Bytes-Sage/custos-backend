@@ -17,3 +17,7 @@ contracts/broadcast/*/31337/
 contracts/broadcast/*/*/dry-run/
 *.recovery.lock
 pq/keys/
+agent/data/
+*.db-wal
+*.db-shm
+*.keystore.json
