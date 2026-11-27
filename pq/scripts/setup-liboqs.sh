@@ -28,8 +28,8 @@ case "$(uname -s)" in
     ;;
   Linux)
     EXTRA_LIBS=""; LDFLAGS_LINE=""
-    if command -v pacman >/dev/null; then          # Arch: repo ships 0.16.0
-      sudo pacman -S --needed --noconfirm liboqs
+    if command -v yay >/dev/null || command -v paru >/dev/null; then   # Arch: AUR ships 0.16.0
+      $(command -v yay || command -v paru) -S --needed liboqs
       PREFIX=/usr
     else
       install_from_source
