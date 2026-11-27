@@ -27,7 +27,7 @@ contract CustosVault is ReentrancyGuard {
     }
 
     address public immutable owner;
-    address public immutable agent;
+    address public agent;
     IERC20 public immutable token;
     CustosEscrow public immutable escrow;
     IReputationReader public immutable reputation;
@@ -57,6 +57,8 @@ contract CustosVault is ReentrancyGuard {
     event FrozenSet(bool frozen);
     event Withdrawn(address indexed to, uint256 amount);
     event PQVerifierSet(address verifier);
+    event AgentChanged(address indexed oldAgent, address indexed newAgent);
+    event MandateRevoked(bytes32 indexed mandateHash, uint256 indexed nonce);
 
     modifier onlyOwner() {
         if (msg.sender != owner) revert NotOwner();
@@ -95,7 +97,7 @@ contract CustosVault is ReentrancyGuard {
         {
             revert InvalidMandate();
         }
-        if (mandateHash != bytes32(0) && p.nonce <= nonce) revert NonceNotIncreasing(p.nonce, nonce);
+        if (p.nonce <= nonce) revert NonceNotIncreasing(p.nonce, nonce); // nonces only go up: no replay, even after setAgent
 
         bytes32 sh = MandateLib.sellersHash(sellers);
         bytes32 h = MandateLib.hash(_mandate(p, sh));
@@ -133,6 +135,28 @@ contract CustosVault is ReentrancyGuard {
         if (amount == 0) revert ZeroAmount();
         token.safeTransfer(owner, amount);
         emit Withdrawn(owner, amount);
+    }
+
+    /// @notice Revoke the current agent key and authorise a new one (e.g. the old key leaked).
+    /// @dev The signed mandate covers the agent address, so the old mandate is voided here.
+    ///      The new agent cannot spend until the owner signs and sets a new mandate (higher nonce).
+    ///      Escrows already open keep their original agent for confirm/reject; keepers can still refund/release them.
+    function setAgent(address newAgent) external onlyOwner {
+        if (newAgent == address(0)) revert ZeroAddress();
+        emit AgentChanged(agent, newAgent);
+        agent = newAgent;
+        _revokeMandate();
+    }
+
+    /// @notice Kill the current rules without replacing them. The agent cannot spend until a new mandate is set.
+    function revokeMandate() external onlyOwner {
+        _revokeMandate();
+    }
+
+    function _revokeMandate() internal {
+        if (mandateHash == bytes32(0)) return;
+        emit MandateRevoked(mandateHash, nonce);
+        mandateHash = bytes32(0);
     }
 
     /// @notice Point at QDay's ML-DSA precompile when it ships. address(0) = off-chain verification only.

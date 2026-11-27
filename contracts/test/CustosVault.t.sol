@@ -316,6 +316,75 @@ contract CustosVaultTest is BaseTest {
         vault.withdraw(0);
     }
 
+    // ------------------------------------------------------------ revocation / key rotation
+
+    function test_SetAgentRotatesKeyAndVoidsMandate() public {
+        address newAgent = makeAddr("newAgent");
+        bytes32 oldHash = vault.mandateHash();
+
+        vm.expectEmit(true, true, false, false);
+        emit CustosVault.AgentChanged(agent, newAgent);
+        vm.expectEmit(true, true, false, false);
+        emit CustosVault.MandateRevoked(oldHash, 1);
+        vm.prank(owner);
+        vault.setAgent(newAgent);
+
+        assertEq(vault.agent(), newAgent);
+        assertEq(vault.mandateHash(), bytes32(0));
+
+        // the leaked old key is dead
+        vm.prank(agent);
+        vm.expectRevert(NotAgent.selector);
+        vault.pay(seller, 1, bytes32(0));
+
+        // the new key cannot spend until the owner signs new rules for it
+        vm.prank(newAgent);
+        vm.expectRevert(NoMandate.selector);
+        vault.pay(seller, 1, bytes32(0));
+
+        _setMandate(2 * USD, 10 * USD, 40, new address[](0), 2);
+        assertTrue(vault.mandateHash() != oldHash, "new mandate binds the new agent");
+        vm.prank(newAgent);
+        uint256 id = vault.pay(seller, 1 * USD, bytes32(0));
+        assertEq(escrow.getEscrow(id).agent, newAgent);
+    }
+
+    function test_OldMandateCannotBeReplayedAfterRotation() public {
+        vm.startPrank(owner);
+        vault.setAgent(makeAddr("newAgent"));
+        vm.expectRevert(abi.encodeWithSelector(NonceNotIncreasing.selector, 1, 1));
+        vault.setMandate(_params(2 * USD, 10 * USD, 40, 1), new address[](0), pqPub, pqSig);
+        vm.stopPrank();
+    }
+
+    function test_RevertIf_SetAgentNotOwner() public {
+        vm.prank(agent);
+        vm.expectRevert(NotOwner.selector);
+        vault.setAgent(agent);
+    }
+
+    function test_RevertIf_SetAgentZero() public {
+        vm.prank(owner);
+        vm.expectRevert(ZeroAddress.selector);
+        vault.setAgent(address(0));
+    }
+
+    function test_RevokeMandateStopsSpending() public {
+        vm.prank(owner);
+        vault.revokeMandate();
+        vm.prank(agent);
+        vm.expectRevert(NoMandate.selector);
+        vault.pay(seller, 1, bytes32(0));
+        vm.prank(owner);
+        vault.revokeMandate(); // idempotent: no-op when already revoked
+    }
+
+    function test_RevertIf_RevokeMandateNotOwner() public {
+        vm.prank(agent);
+        vm.expectRevert(NotOwner.selector);
+        vault.revokeMandate();
+    }
+
     // ------------------------------------------------------------ fuzz
 
     /// @notice No amount above the per-payment cap ever gets through.
