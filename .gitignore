@@ -9,3 +9,6 @@ dist/
 *.pq.json
 owner.pq.json
 *.db
+pq/custos-pq
+mandate.signed.json
+!pq/testdata/*.json
