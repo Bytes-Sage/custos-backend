@@ -1,4 +1,4 @@
-# Custos
+# Custos — backend
 
 > Your agent spends. Custos guards.
 

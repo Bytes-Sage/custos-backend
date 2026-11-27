@@ -44,17 +44,16 @@ User experience, demo clarity, documentation, innovation, technical quality, rea
 
 ## Architecture
 ```
-custos/
+custos-backend/   (this repo)
   contracts/   Foundry — CustosVault, Escrow, ERC-8004 Identity + Reputation registries
   pq/          Go — mandate keygen/sign/verify using github.com/qday-io/qday-pqc-sdk
-  custos-backend/
-    agent/     NestJS + viem — the AI agent service (checks PQ mandate, pays, settles)
-    seller/    tiny demo paid API (pay-per-call in tUSD8)
-    mcp/       (nice-to-have) MCP server so any AI can use a Custos wallet
-  custos-web/  dashboard (Next.js App Router + Tailwind + wagmi + viem, on Vercel) — fund vault, set rules, see payments/reasons/reputation, freeze
+  agent/       NestJS + viem — the AI agent service (checks PQ mandate, pays, settles)
+  seller/      tiny demo paid API (pay-per-call in tUSD8)
+  mcp/         (nice-to-have) MCP server so any AI can use a Custos wallet
+
+custos-web/       (separate repo, ../custos-web) — Next.js dashboard
 ```
-Note: backend services live under `custos-backend/`; where docs/build-plan.md says `agent/`, `seller/` or `mcp/`, read `custos-backend/agent/` etc.
-The frontend is `custos-web/` (Next.js, per Phase 6); where the plan says `web/`, read `custos-web/`.
+The frontend lives in its **own repo**. It talks to this one only through: `contracts/deployments/aevum.json` + ABIs (copied/published to the web repo) and the agent service HTTP API + SSE. Never import across repos.
 
 ### Contract sketch
 - `CustosVault`: owner (human), agent address, token (tUSD8), `maxPerPayment`, `maxPerDay`, `expiry`, `minSellerReputation`, seller allowlist, `frozen`, `mandateHash` (bytes32 of PQ-signed mandate), `pqVerifier` (address, 0 for now).

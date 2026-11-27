@@ -1,3 +1,4 @@
 packages:
-  - custos-backend/*
-  - custos-web
+  - agent
+  - seller
+  - mcp

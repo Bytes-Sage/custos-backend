@@ -1,5 +1,5 @@
 {
-  "name": "custos",
+  "name": "custos-backend",
   "private": true,
   "packageManager": "pnpm@12.23.0"
 }
