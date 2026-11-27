@@ -109,3 +109,12 @@ Post build updates on X tagging @QDayOfficial. Ask good technical questions in t
 - Faucet gives 1 tQDAY + 5 tUSD8 per verified user → demo caps: 0.50/call, maxPerPayment 1, maxPerDay 3, fund vault with 4 tUSD8.
 - ERC-8004 version followed: Draft, created 2025-08-13 (eips.ethereum.org, read 2026-11-27).
 - `via_ir = true` (spec event shapes need it). Coverage: `forge coverage --ir-minimum`.
+
+## Official challenge rules (qday.io/builder-challenge, read 2026-11-27)
+- Track: **Native AI Assistants** (backup: Decentralized Payments).
+- Judging /100: Innovation 20 · Safety/trust/controls 15 · UX 15 · Technical quality & integration 15 · Real-world utility 15 · Demo 10 · Docs 10.
+- **No pre-recorded video.** Top 5 give a **live 3–5 min demo** on a call, Dec 15 06:00 UTC. Demo must be rehearsed and robust; keep slides as fallback.
+- Repo public at submission, permissive license (MIT), credit third-party code (NOTICE / README).
+- Tokens: Discord #faucet `/faucet <addr>` for verified members → 1 tQDAY + 5 tUSD8.
+- QDay says an **x402 facilitator is live on Aevum** (address not yet published) — consider in Phase 5.
+- Starter kit (Google Drive) not yet read — has full rubric + submission checklist.
