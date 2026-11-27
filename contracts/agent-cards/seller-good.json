@@ -1,0 +1,14 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "good-data",
+  "description": "Demo data seller. Always delivers. Sells weather and FX rates per call in tUSD8.",
+  "image": "",
+  "services": [
+    { "name": "web", "endpoint": "http://localhost:4001/weather", "version": "1", "price": "0.50 tUSD8" },
+    { "name": "web", "endpoint": "http://localhost:4001/fx-rate", "version": "1", "price": "0.50 tUSD8" }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": ["reputation"]
+}

@@ -101,3 +101,11 @@ The frontend lives in its **own repo**. It talks to this one only through: `cont
 ## Visibility
 Post build updates on X tagging @QDayOfficial. Ask good technical questions in their Telegram. Report doc gaps you find.
 - Full phased plan: docs/build-plan.md (source of truth when this file disagrees).
+
+## Decisions made during the build (override the plan where they differ)
+- **Reputation score** = Bayesian average, new-seller prior 50 weighted as 3 reviews: `(sum + 150) / (reviews + 3)`. Unregistered seller = 0. Demo `minSellerScore` = **35** (cheater: 50 → 37 → 30, blocked after 2 refunds).
+- Only feedback written by `CustosReputationAdapter` counts (registry itself is open, per ERC-8004). Only `CustosEscrow` can call the adapter.
+- Refunds do NOT restore the daily budget.
+- Faucet gives 1 tQDAY + 5 tUSD8 per verified user → demo caps: 0.50/call, maxPerPayment 1, maxPerDay 3, fund vault with 4 tUSD8.
+- ERC-8004 version followed: Draft, created 2025-08-13 (eips.ethereum.org, read 2026-11-27).
+- `via_ir = true` (spec event shapes need it). Coverage: `forge coverage --ir-minimum`.

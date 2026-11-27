@@ -1,0 +1,11 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "bad-data",
+  "description": "Demo cheating seller. Takes the escrow and never delivers. Used to show refunds and reputation blocking.",
+  "image": "",
+  "services": [{ "name": "web", "endpoint": "http://localhost:4002/weather", "version": "1", "price": "0.50 tUSD8" }],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": ["reputation"]
+}

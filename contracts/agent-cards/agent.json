@@ -1,0 +1,11 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Custos Demo Agent",
+  "description": "An AI agent that buys pay-per-call data for its owner. It spends only through a Custos vault: capped, escrowed, reputation-gated and bound by an ML-DSA-65 signed mandate.",
+  "image": "",
+  "services": [{ "name": "web", "endpoint": "https://custos.example/agent", "version": "1" }],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": ["reputation"]
+}
