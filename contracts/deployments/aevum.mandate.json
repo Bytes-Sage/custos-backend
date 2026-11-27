@@ -1,0 +1,12 @@
+{
+  "agent": "0x3F286D4Eb62b8e98cc7B62d3e31c7b9e4222daDe",
+  "chainId": "44005",
+  "expiry": 1796385685,
+  "maxPerDay": "3000000",
+  "maxPerPayment": "1000000",
+  "minSellerScore": 35,
+  "nonce": "1",
+  "sellers": [],
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "vault": "0x7bb9850513160677AA85542759d732b45fe9a679"
+}

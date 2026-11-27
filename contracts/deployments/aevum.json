@@ -1,0 +1,13 @@
+{
+  "CustosEscrow": "0xAD1F37Fc2fE84D5E42eCE17EDB273514f4012b87",
+  "CustosFactory": "0x4c27c984AF03a71E89362683940F9d054D5d14c9",
+  "CustosReputationAdapter": "0xf042bA3c3037A8Da82318D4AEC11F41bed7ECbf2",
+  "IdentityRegistry": "0x60eDFAf985233B2b1A550b96CC1464aA9EA648f7",
+  "ReputationRegistry": "0x5147F58BC6fCb5c180C0443a0d20A3f3cb531865",
+  "chainId": 44005,
+  "deliveryWindow": 60,
+  "deployBlock": 4257211,
+  "deployer": "0xe726aEB2CC05891844Db59271e5190807d4Bc6d6",
+  "reviewWindow": 120,
+  "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483"
+}

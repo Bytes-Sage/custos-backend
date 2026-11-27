@@ -1,0 +1,10 @@
+{
+  "agent": "0x3F286D4Eb62b8e98cc7B62d3e31c7b9e4222daDe",
+  "agentId": 1,
+  "badSeller": "0x1A89761C000E2c4b29c91DfE633dE49a3A4D379a",
+  "badSellerId": 3,
+  "goodSeller": "0x13aB0D8d726e0C63CE62f9C481157CA93D03BF93",
+  "goodSellerId": 2,
+  "owner": "0xe726aEB2CC05891844Db59271e5190807d4Bc6d6",
+  "vault": "0x7bb9850513160677AA85542759d732b45fe9a679"
+}
