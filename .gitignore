@@ -12,3 +12,8 @@ owner.pq.json
 pq/custos-pq
 mandate.signed.json
 !pq/testdata/*.json
+contracts/deployments/fork*
+contracts/broadcast/*/31337/
+contracts/broadcast/*/*/dry-run/
+*.recovery.lock
+pq/keys/
