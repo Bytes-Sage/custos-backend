@@ -113,8 +113,12 @@ Post build updates on X tagging @QDayOfficial. Ask good technical questions in t
 ## Official challenge rules (qday.io/builder-challenge, read 2026-11-27)
 - Track: **Native AI Assistants** (backup: Decentralized Payments).
 - Judging /100: Innovation 20 · Safety/trust/controls 15 · UX 15 · Technical quality & integration 15 · Real-world utility 15 · Demo 10 · Docs 10.
-- **No pre-recorded video.** Top 5 give a **live 3–5 min demo** on a call, Dec 15 06:00 UTC. Demo must be rehearsed and robust; keep slides as fallback.
+- **Video IS required** (starter guide checklist: "Demo video link works without login"). Top 5 ALSO give a **live 3–5 min demo** on a call, Dec 15 06:00 UTC.
 - Repo public at submission, permissive license (MIT), credit third-party code (NOTICE / README).
 - Tokens: Discord #faucet `/faucet <addr>` for verified members → 1 tQDAY + 5 tUSD8.
 - QDay says an **x402 facilitator is live on Aevum** (address not yet published) — consider in Phase 5.
-- Starter kit (Google Drive) not yet read — has full rubric + submission checklist.
+- Starter guide: `docs/Aevum Builder Challenge #1 Starter Guide - V2.pdf`. Rubric specifics to hit:
+  - Tech quality: smart accounts, scoped sessions, budgets, expiry; retries, idempotency, async failure handling.
+  - Safety: least-privilege sessions, budget caps, **secure key storage for the AI** (encrypted keystore, not raw .env key), injection protection, audit trails, verifiable receipts, easy revocation.
+  - Demo: core flow + edge/failure handling. Docs: README setup, architecture diagrams, API reference, assumptions, limitations, roadmap.
+  - Checklist: repo public & opens logged-out; no keys/.env in history; README lets a stranger run it; deployed on official testnet; all team members listed.
