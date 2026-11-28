@@ -21,3 +21,6 @@ agent/data/
 *.db-wal
 *.db-shm
 *.keystore.json
+
+# private notes and plans, never committed
+docs/
