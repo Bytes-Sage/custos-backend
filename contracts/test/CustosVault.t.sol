@@ -290,11 +290,91 @@ contract CustosVaultTest is BaseTest {
 
     function test_FreezeUnfreezeOnlyOwner() public {
         vm.startPrank(agent);
-        vm.expectRevert(NotOwner.selector);
+        vm.expectRevert(NotOwnerOrGuardian.selector);
         vault.freeze();
         vm.expectRevert(NotOwner.selector);
         vault.unfreeze();
         vm.stopPrank();
+    }
+
+    // ------------------------------------------------------------ guardian (freeze-only key)
+
+    address guardianKey = makeAddr("guardian");
+
+    function _setGuardian() internal {
+        vm.prank(owner);
+        vault.setGuardian(guardianKey);
+    }
+
+    function test_SetGuardianEmits() public {
+        vm.expectEmit(true, true, false, false, address(vault));
+        emit CustosVault.GuardianSet(address(0), guardianKey);
+        _setGuardian();
+        assertEq(vault.guardian(), guardianKey);
+    }
+
+    function test_GuardianCanFreeze() public {
+        _setGuardian();
+        vm.expectEmit(true, false, false, true, address(vault));
+        emit CustosVault.FrozenSet(true, guardianKey);
+        vm.prank(guardianKey);
+        vault.freeze();
+        assertTrue(vault.frozen());
+    }
+
+    function test_OwnerFreezeEmitsBy() public {
+        vm.expectEmit(true, false, false, true, address(vault));
+        emit CustosVault.FrozenSet(true, owner);
+        vm.prank(owner);
+        vault.freeze();
+    }
+
+    function test_RevertIf_AlreadyFrozen() public {
+        _setGuardian();
+        vm.prank(owner);
+        vault.freeze();
+        vm.prank(guardianKey);
+        vm.expectRevert(AlreadyFrozen.selector);
+        vault.freeze();
+    }
+
+    function test_GuardianCannotDoOwnerThings() public {
+        _setGuardian();
+        vm.prank(guardianKey);
+        vault.freeze();
+
+        vm.startPrank(guardianKey);
+        vm.expectRevert(NotOwner.selector);
+        vault.unfreeze();
+        vm.expectRevert(NotOwner.selector);
+        vault.withdraw(1);
+        vm.expectRevert(NotOwner.selector);
+        vault.setGuardian(guardianKey);
+        vm.expectRevert(NotOwner.selector);
+        vault.setAgent(guardianKey);
+        vm.expectRevert(NotOwner.selector);
+        vault.revokeMandate();
+        vm.expectRevert(NotOwner.selector);
+        vault.setPqVerifier(address(1));
+        vm.expectRevert(NotAgent.selector);
+        vault.pay(seller, 1, bytes32(0));
+        vm.stopPrank();
+        assertTrue(vault.frozen());
+    }
+
+    function test_RemovedGuardianCannotFreeze() public {
+        _setGuardian();
+        vm.prank(owner);
+        vault.setGuardian(address(0));
+        vm.prank(guardianKey);
+        vm.expectRevert(NotOwnerOrGuardian.selector);
+        vault.freeze();
+    }
+
+    function test_NoGuardianZeroAddressCannotFreeze() public {
+        vm.prank(address(0));
+        vm.expectRevert(NotOwnerOrGuardian.selector);
+        vault.freeze();
     }
 
     function test_Withdraw() public {

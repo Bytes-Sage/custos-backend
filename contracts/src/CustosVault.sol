@@ -46,6 +46,8 @@ contract CustosVault is ReentrancyGuard {
 
     // state
     bool public frozen;
+    /// @notice Optional freeze-only key (e.g. the owner's phone). Can call freeze() and nothing else.
+    address public guardian;
     address public pqVerifier;
     uint256 public currentDay;
     uint256 public spentToday;
@@ -54,7 +56,8 @@ contract CustosVault is ReentrancyGuard {
         bytes32 indexed mandateHash, uint256 indexed nonce, address[] sellers, bytes pqPublicKey, bytes pqSignature
     );
     event PaymentOpened(uint256 indexed escrowId, address indexed seller, uint256 amount, bytes32 reasonHash);
-    event FrozenSet(bool frozen);
+    event FrozenSet(bool frozen, address indexed by);
+    event GuardianSet(address indexed oldGuardian, address indexed newGuardian);
     event Withdrawn(address indexed to, uint256 amount);
     event PQVerifierSet(address verifier);
     event AgentChanged(address indexed oldAgent, address indexed newAgent);
@@ -121,14 +124,23 @@ contract CustosVault is ReentrancyGuard {
         emit MandateSet(h, p.nonce, sellers, pqPublicKey, pqSignature);
     }
 
-    function freeze() external onlyOwner {
+    /// @notice Hit the brakes. The owner or the guardian can freeze; only the owner can unfreeze.
+    function freeze() external {
+        if (msg.sender != owner && (guardian == address(0) || msg.sender != guardian)) revert NotOwnerOrGuardian();
+        if (frozen) revert AlreadyFrozen();
         frozen = true;
-        emit FrozenSet(true);
+        emit FrozenSet(true, msg.sender);
     }
 
     function unfreeze() external onlyOwner {
         frozen = false;
-        emit FrozenSet(false);
+        emit FrozenSet(false, msg.sender);
+    }
+
+    /// @notice Set or replace the freeze-only guardian. address(0) removes it (lost or stolen phone).
+    function setGuardian(address newGuardian) external onlyOwner {
+        emit GuardianSet(guardian, newGuardian);
+        guardian = newGuardian;
     }
 
     function withdraw(uint256 amount) external onlyOwner nonReentrant {

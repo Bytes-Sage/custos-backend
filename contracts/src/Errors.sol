@@ -15,6 +15,8 @@ error SellerReputationTooLow(address seller, uint8 score, uint8 minScore);
 
 // ---- Vault: owner / mandate ----
 error NotOwner();
+error NotOwnerOrGuardian();
+error AlreadyFrozen();
 error ZeroAmount();
 error ZeroAddress();
 error InvalidMandate();

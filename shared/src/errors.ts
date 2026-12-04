@@ -15,7 +15,9 @@ export function describe(name: string, args: readonly unknown[] = []): string {
   const a = args as any[];
   switch (name) {
     case "NotAgent": return "Blocked: only the vault's authorised agent key can spend.";
-    case "Frozen": return "Blocked: the owner has frozen this vault.";
+    case "Frozen": return "Blocked: this vault is frozen (by the owner or the guardian).";
+    case "AlreadyFrozen": return "The vault is already frozen. Nothing changed.";
+    case "NotOwnerOrGuardian": return "Only the owner or the guardian (the linked phone) can freeze this vault.";
     case "NoMandate": return "Blocked: there are no active spending rules (mandate revoked or never set).";
     case "MandateExpired": return "Blocked: the spending rules have expired. The owner must sign new ones.";
     case "ZeroAmount": return "Blocked: amount is zero.";
