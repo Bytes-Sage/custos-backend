@@ -1,12 +1,12 @@
 {
-  "CustosEscrow": "0xAD1F37Fc2fE84D5E42eCE17EDB273514f4012b87",
-  "CustosFactory": "0x4c27c984AF03a71E89362683940F9d054D5d14c9",
-  "CustosReputationAdapter": "0xf042bA3c3037A8Da82318D4AEC11F41bed7ECbf2",
-  "IdentityRegistry": "0x60eDFAf985233B2b1A550b96CC1464aA9EA648f7",
-  "ReputationRegistry": "0x5147F58BC6fCb5c180C0443a0d20A3f3cb531865",
+  "CustosEscrow": "0x4b3463FEe3a053b74eD92E93Fcf7b975DA4eAea8",
+  "CustosFactory": "0x8243245F5d0d13949009C63a13b782946510e72e",
+  "CustosReputationAdapter": "0x8e8E0f07c246507De19001e7b61aa338f51E998c",
+  "IdentityRegistry": "0x3827b64E2e96cDF27d7452141F3944d5C2272056",
+  "ReputationRegistry": "0x9Fa197e0663e1C66D0379e822EA767B5a3E9Aa15",
   "chainId": 44005,
   "deliveryWindow": 60,
-  "deployBlock": 4257211,
+  "deployBlock": 5314662,
   "deployer": "0xe726aEB2CC05891844Db59271e5190807d4Bc6d6",
   "reviewWindow": 120,
   "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483"
