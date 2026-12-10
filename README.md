@@ -8,7 +8,7 @@ This repo holds the smart contracts, the agent service, the demo sellers and the
 
 | | |
 |---|---|
-| Live dashboard | **LIVE_URL** <!-- replace with the Vercel URL --> |
+| Live dashboard | **https://custos-web-gilt.vercel.app** |
 | Agent API | https://54-74-132-80.sslip.io/health |
 | Web dashboard repo | https://github.com/Bytes-Sage/custos-web |
 | Mobile guardian app | https://github.com/Bytes-Sage/custos-mobile |
