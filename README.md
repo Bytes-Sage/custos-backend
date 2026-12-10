@@ -65,6 +65,8 @@ And a human brake: **freeze**. The owner wallet, or a linked phone key that can 
 | ReputationRegistry (ERC-8004) | [`0x9Fa1…Aa15`](https://explorer-test.qday.info/address/0x9Fa197e0663e1C66D0379e822EA767B5a3E9Aa15) | Reviews |
 | tUSD8 | [`0x4565…3483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) | Test stablecoin, 6 decimals |
 
+All six Custos contracts are **verified on the explorer** (source code visible), via [`contracts/script/verify-aevum.sh`](contracts/script/verify-aevum.sh).
+
 Full list with the deploy block: [`contracts/deployments/aevum.json`](contracts/deployments/aevum.json). Demo actors (agent, sellers, owner): [`contracts/deployments/aevum.demo.json`](contracts/deployments/aevum.demo.json).
 
 ### Why some things are built this way
